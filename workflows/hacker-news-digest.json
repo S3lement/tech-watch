@@ -1,0 +1,184 @@
+[
+  {
+    "updatedAt": "2026-12-05T13:53:00.301Z",
+    "createdAt": "2026-12-04T14:38:05.392Z",
+    "id": "dRGSJKb3hxpDkddv",
+    "name": "Feed Info IA",
+    "description": null,
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "13f9c6ab-8b4e-4244-a4ac-d56d7722dc61",
+        "name": "When clicking ‘Execute workflow’"
+      },
+      {
+        "parameters": {
+          "promptType": "define",
+          "text": "=Voici les articles récupérés aujourd'hui :\n{{ $input.all().map((item, i) => `${i + 1}. ${item.json.title} (${item.json.link})`).join('\\n') }}\n",
+          "options": {
+            "systemMessage": "Tu es un assistant de veille tech. Analyse les articles fournis, sélectionne les 3 plus pertinents pour un développeur IA, rédige un résumé clair de 3 lignes pour chacun et ajoute le lien source. Rédige directement le rapport final en français, prêt à être envoyé, sans phrase d'introduction inutile."
+          }
+        },
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3.1,
+        "position": [
+          448,
+          0
+        ],
+        "id": "4264d1fa-f2ba-4cf2-8f56-5d7f8d42af62",
+        "name": "AI Agent",
+        "executeOnce": true
+      },
+      {
+        "parameters": {
+          "url": "https://news.ycombinator.com/rss",
+          "options": {}
+        },
+        "type": "n8n-nodes-base.rssFeedRead",
+        "typeVersion": 1.2,
+        "position": [
+          224,
+          0
+        ],
+        "id": "d661ce96-e3ef-4861-90b4-f82d8f44cbf9",
+        "name": "RSS Read"
+      },
+      {
+        "parameters": {
+          "model": "qwen3:14b",
+          "options": {}
+        },
+        "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+        "typeVersion": 1,
+        "position": [
+          320,
+          208
+        ],
+        "id": "22d3480e-20ad-4a6e-9522-4d0593596d37",
+        "name": "Ollama Chat Model",
+        "credentials": {
+          "ollamaApi": {
+            "id": "RN96TRcjAxWFPIyU",
+            "name": "Ollama account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "chatId": "5105869408",
+          "text": "={{ $json.output }}",
+          "additionalFields": {}
+        },
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.2,
+        "position": [
+          800,
+          0
+        ],
+        "id": "54d980fd-156b-49e2-8382-79788f982013",
+        "name": "Send a text message",
+        "webhookId": "3e031698-0ede-4d74-b34e-154763050f60",
+        "credentials": {
+          "telegramApi": {
+            "id": "KIkoE8oK6myQk7h4",
+            "name": "Telegram account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "When clicking ‘Execute workflow’": {
+        "main": [
+          [
+            {
+              "node": "RSS Read",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "RSS Read": {
+        "main": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Ollama Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "node": "AI Agent",
+              "type": "ai_languageModel",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "node": "Send a text message",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": null,
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "a0520c82-7f44-444e-81ce-68bcd6b227f8",
+    "activeVersionId": null,
+    "versionCounter": 30,
+    "triggerCount": 0,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-12-04T14:38:05.394Z",
+        "createdAt": "2026-12-04T14:38:05.394Z",
+        "role": "workflow:owner",
+        "workflowId": "dRGSJKb3hxpDkddv",
+        "projectId": "vQDRR3QIhOLgLiR5",
+        "project": {
+          "updatedAt": "2026-12-04T14:35:31.890Z",
+          "createdAt": "2026-12-04T14:29:17.026Z",
+          "id": "vQDRR3QIhOLgLiR5",
+          "name": "cyril iseli <cyril.iseli@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "2fe926f0-11c0-445a-a49d-451fa2a27a7a"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]

@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T12:00:00Z",
+  "title": "Design System: Tech Watch",
+  "extensions": {
+    "colorMeta": {
+      "sky-ground": { "role": "neutral", "displayName": "Sky Ground", "canonical": "#f4f7fa", "tonalRamp": ["#1d2630", "#323e4a", "#4b5866", "#677585", "#8693a2", "#a8b4c1", "#cdd6df", "#f4f7fa"] },
+      "ink": { "role": "primary", "displayName": "Ink", "canonical": "#111a24", "tonalRamp": ["#111a24", "#24303d", "#3a4858", "#556170", "#76828f", "#9ba5b0", "#c4cbd2", "#eef1f4"] },
+      "zone-white": { "role": "neutral", "displayName": "Zone White", "canonical": "#ffffff", "tonalRamp": ["#262626", "#3b3b3b", "#555555", "#737373", "#949494", "#b8b8b8", "#dedede", "#ffffff"] },
+      "mist": { "role": "neutral", "displayName": "Mist", "canonical": "#e9eef3", "tonalRamp": ["#1c242d", "#303b47", "#485564", "#647283", "#8391a1", "#a6b2bf", "#ccd5de", "#e9eef3"] },
+      "slate-muted": { "role": "neutral", "displayName": "Slate", "canonical": "#556170", "tonalRamp": ["#1a2028", "#2c3540", "#404b58", "#556170", "#727d8a", "#949daa", "#bcc3cc", "#e6e9ed"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#d3dbe3", "tonalRamp": ["#1d252e", "#323d49", "#4a5766", "#667485", "#8694a4", "#a9b6c3", "#d3dbe3", "#f1f4f7"] },
+      "domain-llm": { "role": "domain", "displayName": "LLM violet", "canonical": "#7c5cdb", "tonalRamp": ["#1f1737", "#382963", "#513c8e", "#694eba", "#7c5cdb", "#b09de9", "#d8cef4", "#f2effb"] },
+      "domain-dev": { "role": "domain", "displayName": "Dev teal", "canonical": "#0e9f8e", "tonalRamp": ["#042824", "#064840", "#09675c", "#0c8779", "#0e9f8e", "#6ec5bb", "#b7e2dd", "#e7f5f4"] },
+      "domain-infra": { "role": "domain", "displayName": "Infra blue", "canonical": "#3b6fd8", "tonalRamp": ["#0f1c36", "#1b3261", "#26488c", "#325eb8", "#3b6fd8", "#89a9e8", "#c4d4f3", "#ebf1fb"] },
+      "domain-securite": { "role": "domain", "displayName": "Sécurité pink", "canonical": "#d9488b", "tonalRamp": ["#361223", "#62203f", "#8d2f5a", "#b83d76", "#d9488b", "#e891b9", "#f4c8dc", "#fbedf3"] },
+      "domain-hardware": { "role": "domain", "displayName": "Hardware ochre", "canonical": "#c9822b", "tonalRamp": ["#32200b", "#5a3a13", "#83541c", "#ab6e25", "#c9822b", "#dfb480", "#efdabf", "#faf2ea"] },
+      "domain-business": { "role": "domain", "displayName": "Business olive", "canonical": "#5e8c31", "tonalRamp": ["#18230c", "#2a3f16", "#3d5b20", "#50772a", "#5e8c31", "#9eba83", "#cfdcc1", "#eff4ea"] },
+      "domain-autre": { "role": "domain", "displayName": "Autre grey", "canonical": "#8a94a3", "tonalRamp": ["#222529", "#3e4349", "#5a606a", "#757e8b", "#8a94a3", "#b9bfc8", "#dcdfe3", "#f3f4f6"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page title only." },
+      "score": { "displayName": "Score", "purpose": "Score numeral for 7 and above, extrabold, tabular figures." },
+      "score-plain": { "displayName": "Score plain", "purpose": "Score numeral for 6 and below, medium weight." },
+      "title": { "displayName": "Title", "purpose": "Article titles linking to the original." },
+      "body": { "displayName": "Body", "purpose": "Summaries, max 74ch; filter cell names at 700." },
+      "label": { "displayName": "Label", "purpose": "Counts and dates, in Slate." },
+      "label-strong": { "displayName": "Label strong", "purpose": "Domain name beside its swatch, source name." }
+    },
+    "shadows": [{ "name": "current-underline", "value": "inset 0 -2px 0 #111a24", "purpose": "Underline of the current filter cell; not elevation." }],
+    "motion": [{ "name": "cell-hover", "value": "background-color 150ms cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Filter cell fill to Zone White on hover." }],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Filter Map",
+      "kind": "nav",
+      "refersTo": "filter-cell",
+      "description": "Bulletin map of filter cells: Tous plus one per domain, bar, name, count; current cell white with an ink underline.",
+      "html": "<nav class=\"ds-map\" aria-label=\"Domaines\"><a class=\"ds-cell ds-current\" href=\"#\" aria-current=\"page\"><span class=\"ds-bar\" style=\"background:#111a24\"></span><span class=\"ds-name\">Tous</span><span class=\"ds-count\">42 articles</span></a><a class=\"ds-cell\" href=\"#\"><span class=\"ds-bar\" style=\"background:#7c5cdb\"></span><span class=\"ds-name\">LLM &amp; agents</span><span class=\"ds-count\">12 articles</span></a><a class=\"ds-cell\" href=\"#\"><span class=\"ds-bar\" style=\"background:#d9488b\"></span><span class=\"ds-name\">Sécurité</span><span class=\"ds-count\">5 articles</span></a><div class=\"ds-cell\"><span class=\"ds-bar\" style=\"background:#d3dbe3\"></span><span class=\"ds-name\">Hardware</span><span class=\"ds-count\">Rien</span></div></nav>",
+      "css": ".ds-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #d3dbe3; border: 1px solid #d3dbe3; font-family: 'Hanken Grotesk', sans-serif; color: #111a24; } .ds-cell { display: grid; align-content: start; gap: 8px; padding: 14px; background: rgb(233 238 243 / 0.6); color: inherit; text-decoration: none; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } a.ds-cell:hover, a.ds-cell:active { background: #ffffff; } a.ds-cell:focus-visible { outline: 2px solid #111a24; outline-offset: 2px; } .ds-cell.ds-current { background: #ffffff; box-shadow: inset 0 -2px 0 #111a24; } .ds-bar { height: 6px; border-radius: 2px; } .ds-name { font-weight: 700; line-height: 1.25; } .ds-count { font-size: 0.875rem; color: #556170; } .ds-current .ds-count { color: #111a24; }"
+    },
+    {
+      "name": "Domain Tag",
+      "kind": "chip",
+      "refersTo": "domain-swatch",
+      "description": "10px swatch in the domain colour beside the domain name.",
+      "html": "<p class=\"ds-tag\"><span class=\"ds-sw\" style=\"background:#0e9f8e\"></span>Dev &amp; outils</p>",
+      "css": ".ds-tag { display: flex; align-items: center; gap: 6px; margin: 0; font-family: 'Hanken Grotesk', sans-serif; font-size: 0.875rem; font-weight: 500; color: #111a24; } .ds-sw { width: 10px; height: 10px; border-radius: 2px; }"
+    },
+    {
+      "name": "Article Row",
+      "kind": "card",
+      "refersTo": "article-row",
+      "description": "Ruled row: score numeral, domain tag, title and summary, source and dates right.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-score\">8</span><div><p class=\"ds-tag\"><span class=\"ds-sw\" style=\"background:#7c5cdb\"></span>LLM &amp; agents</p><h3 class=\"ds-title\"><a href=\"#\">Un nouvel agent de code open source</a></h3><p class=\"ds-sum\">Résumé de l'article en français, pour décider en un coup d'œil s'il vaut la lecture.</p></div><dl class=\"ds-meta\"><dd class=\"ds-src\">Simon Willison</dd><dd>Publié le 11/12 à 08:30</dd><dd>Analysé le 11/12 à 09:00</dd></dl></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 4rem 1fr 13rem; column-gap: 24px; padding: 16px 0; border-bottom: 1px solid #d3dbe3; font-family: 'Hanken Grotesk', sans-serif; color: #111a24; } .ds-score { align-self: start; font-size: 1.5rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; } .ds-tag { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.875rem; font-weight: 500; } .ds-sw { width: 10px; height: 10px; border-radius: 2px; } .ds-title { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.375; } .ds-title a { color: inherit; text-decoration: none; text-underline-offset: 3px; } .ds-title a:hover, .ds-title a:active { text-decoration: underline; } .ds-title a:focus-visible { outline: 2px solid #111a24; outline-offset: 2px; } .ds-sum { margin: 4px 0 0; max-width: 74ch; line-height: 1.5; color: rgb(17 26 36 / 0.85); } .ds-meta { margin: 2px 0 0; text-align: right; font-size: 0.875rem; color: #556170; } .ds-meta dd { margin: 0; } .ds-src { font-weight: 500; color: rgb(17 26 36 / 0.85); }"
+    },
+    {
+      "name": "Article Row (low score)",
+      "kind": "card",
+      "refersTo": "article-row-low",
+      "description": "Score 5 or less: all text in Slate, medium numeral, swatch at 50%; dimmed, never hidden.",
+      "html": "<div class=\"ds-row-low\"><span class=\"ds-score\">4</span><div><p class=\"ds-tag\"><span class=\"ds-sw\" style=\"background:#c9822b\"></span>Hardware</p><h3 class=\"ds-title\"><a href=\"#\">Une annonce produit mineure</a></h3><p class=\"ds-sum\">Résumé court d'un article jugé peu utile pour un développeur.</p></div><dl class=\"ds-meta\"><dd class=\"ds-src\">Ars Technica</dd><dd>Publié le 10/12 à 17:05</dd><dd>Analysé le 10/12 à 18:00</dd></dl></div>",
+      "css": ".ds-row-low { display: grid; grid-template-columns: 4rem 1fr 13rem; column-gap: 24px; padding: 16px 0; border-bottom: 1px solid #d3dbe3; font-family: 'Hanken Grotesk', sans-serif; color: #556170; } .ds-score { align-self: start; font-size: 1.5rem; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-tag { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 0.875rem; font-weight: 500; } .ds-sw { width: 10px; height: 10px; border-radius: 2px; opacity: 0.5; } .ds-title { margin: 4px 0 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.375; } .ds-title a { color: inherit; text-decoration: none; text-underline-offset: 3px; } .ds-title a:hover, .ds-title a:active { text-decoration: underline; } .ds-title a:focus-visible { outline: 2px solid #111a24; outline-offset: 2px; } .ds-sum { margin: 4px 0 0; max-width: 74ch; line-height: 1.5; } .ds-meta { margin: 2px 0 0; text-align: right; font-size: 0.875rem; } .ds-meta dd { margin: 0; } .ds-src { font-weight: 500; color: rgb(17 26 36 / 0.85); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Vigilance Bulletin",
+    "overview": "The page reads like a weather service's morning bulletin: a full-width map of domain cells across the top tells you where the news is before you read a line, and doubles as the filter. Below it, one ruled list sorted by score. A cool sky-grey ground carries mist and white cells divided by a single hairline system; near-black ink does the talking.\n\nColour names a domain, never an alarm. Each of the seven domains owns one calm hue that appears only on its map bar and its row swatch; importance is carried by the score numeral's weight, not by colour. Low scores stay visible but recede. The system refuses the category default of a centred column of identical white badge cards, and it carries no logo, imagery or invented brand assets.",
+    "keyCharacteristics": [
+      "One family (Hanken Grotesk), hierarchy by size and weight, tabular score figures.",
+      "Seven domain colours, one per domain, on small marks only; everything else is ink, slate, mist or hairline.",
+      "Score is a plain numeral: extrabold for 7 and above, medium below.",
+      "Cells and rows are separated by 1px hairlines, not shadows or cards.",
+      "Light theme only."
+    ],
+    "rules": [
+      { "name": "The Colour Names the Domain Rule", "body": "A domain colour identifies a domain and nothing else: map bars and row swatches, always beside the domain's name. It never encodes score, never colours text, links or content backgrounds. The one sanctioned exception is text selection (Infra blue under white text).", "section": "colors" },
+      { "name": "The No Alarm Rule", "body": "Importance is never signalled by a red/orange/yellow/green scale. The score numeral and its weight carry importance; the palette stays calm.", "section": "colors" },
+      { "name": "The Weight Not Ornament Rule", "body": "Hierarchy is size and weight in the one family. No second typeface, no uppercase tracked labels above headings.", "section": "typography" },
+      { "name": "The One Hairline Rule", "body": "Every division is a 1px Hairline line. The only heavier line is the 2px Ink underline marking the current filter. No other borders, no boxed cards.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use a domain colour only on that domain's bar (6px) and swatch (10px), always beside its name.",
+      "Do carry importance with the score numeral: 800 for 7 and above, 500 below, 1.5rem tabular figures.",
+      "Do separate cells and rows with 1px Hairline (#d3dbe3); mark the current filter with Zone White and a 2px Ink underline.",
+      "Do build hierarchy in Hanken Grotesk with size and weight only.",
+      "Do dim low scores (5 and below) to Slate (#556170) with a 50% swatch rather than hiding them."
+    ],
+    "donts": [
+      "Don't use alarm-style red/orange/yellow/green colours to signal importance; the user rejected them.",
+      "Don't colour text, links, headings or content backgrounds with a domain colour.",
+      "Don't wrap articles in shadowed or rounded cards; rows are ruled, not boxed.",
+      "Don't add elevation shadows; the system is flat.",
+      "Don't add a second typeface, uppercase eyebrow labels, or icon glyphs as decoration.",
+      "Don't round anything beyond the 2px corners of domain marks."
+    ]
+  }
+}

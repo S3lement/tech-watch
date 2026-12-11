@@ -1,0 +1,99 @@
+{
+  "id": "RssCollectWf0001",
+  "name": "Collecte RSS",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0],
+      "id": "0b6f8d0e-6c1a-4a39-9b55-3d2f1c1e0a01",
+      "name": "Every hour"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 192],
+      "id": "0b6f8d0e-6c1a-4a39-9b55-3d2f1c1e0a05",
+      "name": "Manual run"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, url FROM feeds;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [224, 0],
+      "id": "0b6f8d0e-6c1a-4a39-9b55-3d2f1c1e0a02",
+      "name": "Feeds",
+      "credentials": {
+        "postgres": {
+          "id": "pYNt6QDLkADIEq3A",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [448, 0],
+      "id": "0b6f8d0e-6c1a-4a39-9b55-3d2f1c1e0a03",
+      "name": "RSS Read",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO articles (feed_id, link, title, content, published_at)\nSELECT $1::int, $2, $3, $4, $5::timestamptz\nWHERE $5::timestamptz > now() - interval '7 days'\nON CONFLICT (link) DO NOTHING;",
+        "options": {
+          "queryReplacement": "={{ [$('Feeds').item.json.id, $json.link, $json.title, $json.contentSnippet, $json.isoDate] }}"
+        }
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9,
+      "position": [672, 0],
+      "id": "0b6f8d0e-6c1a-4a39-9b55-3d2f1c1e0a04",
+      "name": "Save articles",
+      "credentials": {
+        "postgres": {
+          "id": "pYNt6QDLkADIEq3A",
+          "name": "Postgres account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every hour": {
+      "main": [[{ "node": "Feeds", "type": "main", "index": 0 }]]
+    },
+    "Manual run": {
+      "main": [[{ "node": "Feeds", "type": "main", "index": 0 }]]
+    },
+    "Feeds": {
+      "main": [[{ "node": "RSS Read", "type": "main", "index": 0 }]]
+    },
+    "RSS Read": {
+      "main": [[{ "node": "Save articles", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {}
+}
