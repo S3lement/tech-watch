@@ -31,7 +31,7 @@ Read-only page. Data comes from Postgres (local now, Neon later), refreshed hour
 
 ## Evidence on Hand
 
-Real analyses in the database (20 at the time of writing, scores 6 to 9). No logo, brand assets or imagery exist; do not invent any.
+Real analyses in the database (20 at the time of writing, scores 6 to 9). The only brand asset is the logo (`src/app/icon.svg`, also inlined in the page header); do not invent other imagery.
 
 ## Product Principles
 

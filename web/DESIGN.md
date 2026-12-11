@@ -8,6 +8,12 @@ colors:
   mist: "#e9eef3"
   slate-muted: "#556170"
   hairline: "#d3dbe3"
+  night-ground: "#111a24"
+  night-mist: "#151f2a"
+  night-zone: "#263446"
+  night-hairline: "#2a3643"
+  night-ink: "#e9eef3"
+  night-slate: "#93a1b1"
   domain-llm: "#7c5cdb"
   domain-dev: "#0e9f8e"
   domain-infra: "#3b6fd8"
@@ -96,14 +102,14 @@ components:
 
 The page reads like a weather service's morning bulletin: a full-width map of domain cells across the top tells you where the news is before you read a line, and doubles as the filter. Below it, one ruled list sorted by score. A cool sky-grey ground carries mist and white cells divided by a single hairline system; near-black ink does the talking.
 
-Colour names a domain, never an alarm. Each of the seven domains owns one calm hue that appears only on its map bar and its row swatch; importance is carried by the score numeral's weight, not by colour. Low scores stay visible but recede. The system refuses the category default of a centred column of identical white badge cards, and it carries no logo, imagery or invented brand assets.
+Colour names a domain, never an alarm. Each of the seven domains owns one calm hue that appears only on its map bar and its row swatch; importance is carried by the score numeral's weight, not by colour. Low scores stay visible but recede. The system refuses the category default of a centred column of identical white badge cards, and it carries no imagery or brand assets beyond its one logo.
 
 **Key Characteristics:**
 - One family (Hanken Grotesk), hierarchy by size and weight, tabular score figures.
 - Seven domain colours, one per domain, on small marks only; everything else is ink, slate, mist or hairline.
 - Score is a plain numeral: extrabold for 7 and above, medium below.
 - Cells and rows are separated by 1px hairlines, not shadows or cards.
-- Light theme only.
+- Light theme, with a dark theme in the logo's ink that follows the system setting or the header's theme button.
 
 ## Colors
 
@@ -123,9 +129,12 @@ A cool, nearly colourless bulletin sheet where the only saturated pixels are sma
 - **LLM violet** (#7c5cdb), **Dev teal** (#0e9f8e), **Infra blue** (#3b6fd8), **Sécurité pink** (#d9488b), **Hardware ochre** (#c9822b), **Business olive** (#5e8c31), **Autre grey** (#8a94a3): one per domain, on its map bar and row swatch.
 
 ### Named Rules
-**The Colour Names the Domain Rule.** A domain colour identifies a domain and nothing else: map bars and row swatches, always beside the domain's name. It never encodes score, never colours text, links or content backgrounds. The one sanctioned exception is text selection (Infra blue under white text).
+**The Colour Names the Domain Rule.** A domain colour identifies a domain and nothing else: map bars and row swatches, always beside the domain's name. It never encodes score, never colours text, links or content backgrounds. The sanctioned exceptions are text selection (Infra blue under white text) and the logo's Dev teal swatch.
 
 **The No Alarm Rule.** Importance is never signalled by a red/orange/yellow/green scale. The score numeral and its weight carry importance; the palette stays calm.
+
+### Dark theme
+Follows `prefers-color-scheme` until the visitor picks a theme with the header's icon button after the update time (a 20px Lucide moon to go dark, a sun to go light, in Slate turning Ink on hover, labelled for screen readers), kept in a `theme` cookie. The same bulletin at night, built from the logo's ink: **Night Ground** (#111a24) page, **Night Mist** (#151f2a) resting cells, **Night Zone** (#263446) current and hovered cells, **Night Hairline** (#2a3643) dividers, **Night Ink** (#e9eef3) text and focus ring, **Night Slate** (#93a1b1) secondary text. Domain colours and the selection colour are unchanged. The header logo gets a 1px Night Hairline ring so its ink tile does not dissolve into the ground.
 
 ## Typography
 
@@ -160,6 +169,9 @@ Rectangles with hairline edges. The only rounding is 2px on domain marks (bars a
 
 ## Components
 
+### Logo
+An Ink tile (1.5/32 corners) holding one article row in miniature: a Dev teal swatch, a white title bar and two white summary bars at 55%. Source: `src/app/icon.svg` (the favicon), inlined at 28px before the page title, 12px gap. The logo's teal is the one use of a domain colour away from its domain name.
+
 ### Filter cell (signature)
 The bulletin map's cell, a link to `/?domaine=<id>` ("Tous" links to `/`). 14px padding, 8px internal gap, stacking a 6px bar in the domain colour (Ink for "Tous"), the name (700), and an article count. Resting: Mist at 60%, count in Slate. Hover: Zone White. Current (`aria-current="page"`): Zone White, count in Ink, 2px Ink underline. Empty domains read "Rien", keep a Hairline bar, and are not links.
 
@@ -186,5 +198,5 @@ A ruled row (16px vertical padding, Hairline rule below): score numeral (with sc
 - **Don't** colour text, links, headings or content backgrounds with a domain colour.
 - **Don't** wrap articles in shadowed or rounded cards; rows are ruled, not boxed.
 - **Don't** add elevation shadows; the system is flat.
-- **Don't** add a second typeface, uppercase eyebrow labels, or icon glyphs as decoration.
+- **Don't** add a second typeface, uppercase eyebrow labels, or icon glyphs as decoration. The theme button's sun and moon are the one functional icon.
 - **Don't** round anything beyond the 2px corners of domain marks.
